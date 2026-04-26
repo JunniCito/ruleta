@@ -1,0 +1,222 @@
+:root {
+    --bg-color: #fff0f3;
+    --primary: #ff4d6d;
+    --secondary: #c9184a;
+    --text-dark: #590d22;
+    --gold: #ffb703;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.container {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 77, 109, 0.15);
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    z-index: 2;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+#spins-left {
+    color: var(--secondary);
+    font-size: 1.5rem;
+    margin: 15px 0 25px 0;
+    background: #ffccd5;
+    display: inline-block;
+    padding: 5px 20px;
+    border-radius: 30px;
+}
+
+/* --- ESTILOS DE LA RULETA --- */
+.roulette-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 30px auto;
+    display: flex;
+    justify-content: center;
+}
+
+/* El puntero de arriba */
+.pointer {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3rem;
+    color: var(--text-dark);
+    z-index: 10;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* El Canvas de la ruleta */
+canvas {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(0,0,0,0.15);
+    border: 5px solid var(--primary);
+    /* La transición se manejará por JS */
+}
+
+/* --- BOTÓN Y LISTA --- */
+#spin-btn {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+    transition: transform 0.2s, background 0.2s;
+}
+
+#spin-btn:hover { background-color: var(--secondary); transform: scale(1.05); }
+#spin-btn:disabled { background-color: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.prizes-won { margin-top: 30px; text-align: left; background: var(--bg-color); padding: 20px; border-radius: 15px; }
+.prizes-won h3 { color: var(--secondary); margin-bottom: 10px; border-bottom: 2px solid var(--primary); padding-bottom: 5px; }
+.prizes-won ul { list-style-type: none; padding-left: 10px; }
+.prizes-won li { font-size: 1.1rem; margin-bottom: 8px; font-weight: 600; }
+.prizes-won li::before { content: '🎁 '; }
+
+/* --- MODAL (VENTANA DE PREMIO) --- */
+#modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+    transition: opacity 0.3s ease;
+}
+
+.modal-hidden { opacity: 0; pointer-events: none; }
+.modal-visible { opacity: 1; pointer-events: auto; }
+
+.modal-content {
+    background: white; padding: 40px; border-radius: 20px;
+    text-align: center; max-width: 90%; width: 400px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    transform: scale(0.8); transition: transform 0.3s ease;
+}
+
+.modal-visible .modal-content { transform: scale(1); }
+.modal-content h2 { color: var(--gold); margin-bottom: 10px; font-size: 2rem; }
+.modal-content h3 { color: var(--primary); font-size: 1.8rem; margin: 20px 0; }
+#close-modal { background: var(--primary); color: white; border: none; padding: 10px 30px; border-radius: 20px; cursor: pointer; font-size: 1.1rem; }
+
+/* Responsive celular */
+@media (max-width: 500px) {
+    h1 { font-size: 2.8rem; }
+    .container { padding: 30px 15px; }
+}
+
+/* Hacer el contenedor más ancho para las dos columnas */
+.container {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 77, 109, 0.15);
+    text-align: center;
+    max-width: 900px; /* Aumentamos el ancho máximo */
+    width: 100%;
+    z-index: 2;
+}
+
+/* --- LAYOUT DE DOS COLUMNAS --- */
+.content-wrapper {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+.left-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.right-column {
+    flex: 1;
+    width: 100%;
+}
+
+/* --- ESTILOS DE LAS CAJAS DE LISTAS --- */
+.prize-box {
+    background: var(--bg-color);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    text-align: left;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.prize-box h3 {
+    color: var(--secondary);
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 5px;
+    font-size: 1.3rem;
+}
+
+.prize-box ul {
+    list-style-type: none;
+    padding-left: 5px;
+}
+
+.prize-box li {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Iconos diferentes para cada lista */
+#available-list li::before { content: '✨ '; }
+#prize-list li { color: var(--primary); font-weight: 600; }
+#prize-list li::before { content: '🎁 '; }
+
+/* Ajuste del canvas para que no sea gigante al lado de las listas */
+canvas {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(0,0,0,0.15);
+    border: 5px solid var(--primary);
+}
+
+/* --- RESPONSIVE PARA CELULAR --- */
+@media (max-width: 768px) {
+    .content-wrapper {
+        flex-direction: column; /* En celular se pone uno debajo del otro */
+        gap: 20px;
+    }
+    canvas { max-width: 300px; }
+}

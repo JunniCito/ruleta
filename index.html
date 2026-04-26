@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruleta de Aniversario 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="particles"></div>
+<div class="container">
+        <header>
+            <h1>Feliz 12 de Mayo, Priss 🎂</h1>
+            <p>Tienes <strong>3 tiradas</strong> para descubrir tus regalos de aniversario.</p>
+            <h2 id="spins-left">Tiradas restantes: 3</h2>
+        </header>
+
+        <div class="content-wrapper">
+            
+            <div class="left-column">
+                <div class="roulette-wrapper">
+                    <div class="pointer">▼</div>
+                    <canvas id="wheel" width="400" height="400"></canvas>
+                </div>
+                <button id="spin-btn">Girar Ruleta 🎲</button>
+            </div>
+
+            <div class="right-column">
+                <div class="prize-box">
+                    <h3>Regalos en juego:</h3>
+                    <ul id="available-list">
+                        </ul>
+                </div>
+
+                <div class="prize-box">
+                    <h3>Tus regalos ganados:</h3>
+                    <ul id="prize-list">
+                        </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="modal" class="modal-hidden">
+        <div class="modal-content">
+            <h2>¡Felicidades, mi amor! 🎉</h2>
+            <p>Te ganaste:</p>
+            <h3 id="modal-prize-text">Premio</h3>
+            <button id="close-modal">¡Me encanta!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
